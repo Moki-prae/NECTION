@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NECTION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+        .bg-main-blue { background-color: #4169E1; }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex flex-col">
+
+    <div class="w-full bg-white pt-12 pb-10 px-6 flex flex-col items-center">
+        <div class="max-w-4xl text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-700 mb-4 tracking-wider">NECTION</h1>
+            <p class="text-xs md:text-sm text-gray-500 leading-relaxed max-w-md mx-auto">
+                เว็บไซต์นี้ทำหน้าที่เป็นสื่อกลางที่สนับสนุนการทำงานของนักจิตวิทยา 
+                <br>และช่วยให้ผู้รับคำปรึกษาเข้าถึงการดูแลสุขภาพจิตได้ง่ายขึ้น
+            </p>
+        </div>
+    </div>
+
+    <div class="flex-grow bg-main-blue rounded-t-[50px] flex flex-col items-center px-6 pb-12 relative transition-all">
+        
+        <div class="w-24 h-24 md:w-32 md:h-32 bg-white rounded-full mt-6 md:mt-10 mb-8 flex items-center justify-center border-4 border-main-blue shadow-xl overflow-hidden z-10">
+            <div class="w-20 h-20 md:w-28 md:h-28 bg-black rounded-full flex items-end justify-center overflow-hidden">
+                <svg class="w-16 h-16 md:w-24 md:h-24 text-white translate-y-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="w-full max-w-[500px] space-y-6">
+            
+            <div class="relative group">
+                <div class="absolute left-0 top-0 bottom-0 w-16 flex items-center justify-center border-r border-gray-200 my-3">
+                    <span class="text-2xl opacity-40 group-focus-within:opacity-100">👤</span>
+                </div>
+                <input type="text" placeholder="Username" 
+                    class="w-full bg-white rounded-full py-5 pl-20 pr-8 focus:ring-4 focus:ring-blue-200 outline-none text-gray-700 shadow-md text-lg transition-all">
+            </div>
+
+            <div class="relative group">
+                <div class="absolute left-0 top-0 bottom-0 w-16 flex items-center justify-center border-r border-gray-200 my-3">
+                    <span class="text-2xl opacity-40 group-focus-within:opacity-100">🔒</span>
+                </div>
+                <div class="w-full bg-white rounded-full py-3 pl-20 pr-8 shadow-md focus-within:ring-4 focus-within:ring-blue-200 transition-all">
+                    <input type="password" placeholder="Password" class="w-full outline-none text-gray-700 text-lg">
+                    <p class="text-[9px] md:text-[10px] text-gray-400 mt-0.5">เลขใบอนุญาตประกอบโรคศิลปะ หรือรหัสของผู้รับบริการ</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-8 text-xs md:text-sm text-white font-light">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="auth" class="w-4 h-4 accent-white"> Remember me
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="auth" class="w-4 h-4 accent-white"> Forgot password
+                </label>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button class="bg-[#2D2D2D] hover:bg-black text-white px-10 py-3 rounded-full flex items-center gap-3 transition-all transform active:scale-95 shadow-lg text-lg">
+                    <span class="border-r border-gray-500 pr-3">➔</span>
+                    <span>Login</span>
+                </button>
+            </div>
+
+            <div class="pt-8 text-center">
+                <p class="text-white text-xs md:text-sm mb-4 opacity-90">
+                    Don't have an account yet ? <a href="consent.html" class="underline font-bold hover:text-blue-100 transition-colors">Register now</a>
+                </p>
+                <a href="consent.html" class="block w-full bg-[#2D2D2D] hover:bg-black text-white py-5 rounded-[30px] text-2xl font-bold transition-all shadow-2xl active:scale-95">
+                    Register
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-6 bg-white flex items-center justify-center gap-3 border-t">
+        <div class="flex gap-1.5">
+            <div class="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></div>
+            <div class="w-3 h-3 bg-blue-300 rounded-full"></div>
+        </div>
+        <span class="text-blue-900 font-bold tracking-widest text-xl uppercase">Nection</span>
+    </div>
+ 
+   
+
+</body>
+</html>

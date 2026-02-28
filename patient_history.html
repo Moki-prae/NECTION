@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการรับบริการ - Mindful Sync</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #F8FAFC; }
+        .bg-custom-blue { background-color: #3B5BBE; }
+        .nav-fixed { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e2e8f0; z-index: 50; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <main class="flex-grow pb-32">
+        <div class="max-w-4xl mx-auto pt-10 px-6">
+            <div class="flex items-center justify-center relative mb-8">
+                <a href="patient_lobby.html" class="absolute left-0 bg-white border-2 border-slate-800 rounded-full px-4 py-1 flex items-center gap-2 font-bold text-slate-800 hover:bg-slate-50">
+                    ◀◀ ประวัติการรับบริการ
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center gap-6 max-w-md mx-auto mb-8">
+                <img src="https://via.placeholder.com/80" class="rounded-2xl border-2 border-blue-100" alt="Patient">
+                <div class="text-left">
+                    <p class="font-bold text-lg text-blue-800 leading-tight">นางสาว ปานัน ชาติเจริญพร</p>
+                    <p class="text-sm text-gray-600">อายุ : 26 ปี</p>
+                    <p class="text-xs text-gray-400">เบอร์โทร : 097 xxx xxxx</p>
+                    <div class="flex gap-2 mt-2">
+                        <span>💬</span> <span>📞</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 bg-custom-blue rounded-t-[50px] min-h-[600px] shadow-inner pb-10">
+            <div class="max-w-2xl mx-auto pt-10 px-6 space-y-6">
+                
+                <div class="bg-white/10 border-b border-white/20 pb-6 flex justify-between items-center text-white">
+                    <div class="space-y-1">
+                        <p class="font-bold text-xl">ครั้งที่ 1 วันที่ : 25/02/69</p>
+                        <p class="text-sm font-light">ผู้ให้บริการ : นางสาวโมกิ โกโกโร่</p>
+                        <p class="text-sm font-light">ระยะเวลา : 08:00 - 09:00 AM</p>
+                        <p class="text-sm font-light italic text-blue-200">ระดับความเครียด : สูง</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-20 bg-white rounded-xl flex items-center justify-center shadow-lg mb-1">
+                            <span class="text-3xl text-slate-400">📄</span>
+                        </div>
+                        <p class="text-[10px] text-white/70">กดเพื่อดูรายละเอียดเพิ่มเติม</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 border-b border-white/20 pb-6 flex justify-between items-center text-white">
+                    <div class="space-y-1">
+                        <p class="font-bold text-xl">ครั้งที่ 2 วันที่ : 25/03/69</p>
+                        <p class="text-sm font-light">ผู้ให้บริการ : นางสาวโมกิ โกโกโร่</p>
+                        <p class="text-sm font-light">ระยะเวลา : 08:00 - 09:00 AM</p>
+                        <p class="text-sm font-light italic text-blue-200">ระดับความเครียด : ปานกลาง</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-20 bg-white rounded-xl flex items-center justify-center shadow-lg mb-1">
+                            <span class="text-3xl text-slate-400">📄</span>
+                        </div>
+                        <p class="text-[10px] text-white/70">กดเพื่อดูรายละเอียดเพิ่มเติม</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 border-b border-white/20 pb-6 flex justify-between items-center text-white">
+                    <div class="space-y-1">
+                        <p class="font-bold text-xl text-yellow-300">ครั้งที่ 4 วันที่ : 20/05/69</p>
+                        <p class="text-sm font-light">ผู้ให้บริการ : นาย รัฐศาสตร์ เสกสรรค์</p>
+                        <p class="text-sm font-light">ระยะเวลา : 08:00 - 09:00 AM</p>
+                        <p class="text-sm font-light italic text-blue-200">ระดับความเครียด : ปานกลาง</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-20 bg-white rounded-xl flex items-center justify-center shadow-lg mb-1">
+                            <span class="text-3xl text-slate-400">📄</span>
+                        </div>
+                        <p class="text-[10px] text-white/70">กดเพื่อดูรายละเอียดเพิ่มเติม</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <nav class="nav-fixed h-20 flex justify-center items-center">
+        <div class="max-w-md w-full flex justify-around px-4">
+            <a href="psychologist_home.html" class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center hover:bg-slate-700 hover:text-white transition">🏠</a>
+            <a href="patient_lobby.html" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-white shadow-lg">📄</a>
+            <a href="psychologist_profile.html" class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center hover:bg-slate-700 hover:text-white transition">👤</a>
+        </div>
+    </nav>
+
+</body>
+</html>

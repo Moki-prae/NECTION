@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปัจจัยความเครียด - Mindful Sync</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #F8FAFC; }
+        .bg-custom-blue { background-color: #3B5BBE; }
+        .nav-fixed { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e2e8f0; z-index: 50; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <main class="flex-grow pb-32">
+        <div class="max-w-4xl mx-auto pt-10 px-6">
+            <div class="flex items-center justify-center relative mb-8">
+                <a href="patient_lobby.html" class="absolute left-0 bg-white border-2 border-slate-800 rounded-full px-4 py-1 flex items-center gap-2 font-bold text-slate-800 hover:bg-slate-50">
+                    ◀◀ ปัจจัยความเครียด และบันทึกรายวัน
+                </a>
+            </div>
+
+            <div class="bg-white p-8 rounded-[40px] shadow-sm border border-gray-100 max-w-xl mx-auto mb-8">
+                <div class="w-full h-64 flex justify-center">
+                    <canvas id="stressChart"></canvas>
+                </div>
+                <div class="flex justify-end mt-4 items-center gap-3">
+                    <div class="text-right">
+                        <p class="font-bold text-sm">นางสาว ปานัน ชาติเจริญพร</p>
+                        <p class="text-[10px] text-gray-400">อายุ : 26 ปี | 097 xxx xxxx</p>
+                    </div>
+                    <img src="https://via.placeholder.com/40" class="rounded-full border" alt="patient">
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 bg-custom-blue rounded-t-[50px] min-h-[500px] shadow-inner">
+            <div class="max-w-2xl mx-auto pt-10 px-6 space-y-6">
+                <h2 class="text-white text-xl font-bold mb-6">ปัจจัยความเครียด และบันทึกรายวัน</h2>
+                
+                <div class="border-b border-blue-400 pb-4">
+                    <div class="flex justify-between items-start text-white">
+                        <div>
+                            <p class="font-bold text-lg">วันที่ 1</p>
+                            <p class="text-sm font-light mt-1">วันนี้เศร้ามาก ทะเลาะกับแฟน</p>
+                        </div>
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-bold">#ความรัก</span>
+                    </div>
+                </div>
+
+                <div class="border-b border-blue-400 pb-4">
+                    <div class="flex justify-between items-start text-white">
+                        <div>
+                            <p class="font-bold text-lg">วันที่ 2</p>
+                            <p class="text-sm font-light mt-1">วันนี้แฟนไม่ทักหาเลย</p>
+                        </div>
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-bold">#ความรัก</span>
+                    </div>
+                </div>
+
+                <div class="border-b border-blue-400 pb-4">
+                    <div class="flex justify-between items-start text-white">
+                        <div>
+                            <p class="font-bold text-lg">วันที่ 3</p>
+                            <p class="text-sm font-light mt-1">วันนี้เผลอวีนใส่เพื่อน หงุดหงิดมาก</p>
+                        </div>
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-bold">#เพื่อน</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="nav-fixed h-20 flex justify-center items-center">
+        <div class="max-w-md w-full flex justify-around px-4">
+            <a href="psychologist_home.html" class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">🏠</a>
+            <a href="patient_lobby.html" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-white shadow-lg">📄</a>
+            <a href="psychologist_profile.html" class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">👤</a>
+        </div>
+    </nav>
+
+    <script>
+        const ctx = document.getElementById('stressChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['ความรัก 31.6%', 'การเรียน 21.1%', 'ครอบครัว 15.8%', 'เพื่อน 26.3%', 'อื่นๆ 5.3%'],
+                datasets: [{
+                    data: [31.6, 21.1, 15.8, 26.3, 5.3],
+                    backgroundColor: ['#7EB5E6', '#A9D18E', '#F4D69F', '#9DB1D1', '#E6E6E6'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
