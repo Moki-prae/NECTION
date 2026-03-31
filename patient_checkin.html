@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in History - NECTION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #F8FAFC; }
+        .mood-btn.selected { border-color: #4169E1; background-color: #EEF2FF; transform: scale(1.05); }
+        /* สไตล์สำหรับแท็กที่ถูกเลือก */
+        .tag-btn.selected { background-color: #4169E1; color: white; border-color: #4169E1; }
+        .calendar-day.active { background-color: #4169E1 !important; color: white !important; border-radius: 12px; }
+        .has-event::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; background: #10B981; border-radius: 50%; }
+        .calendar-day { min-height: 45px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border-radius: 12px; position: relative; }
+    </style>
+</head>
+<body class="min-h-screen pb-32" onload="initApp()">
+
+    <header class="p-6 pt-10 flex items-center justify-between">
+        <button onclick="window.location.href='patient_home.html'" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center border border-gray-100">←</button>
+        <h1 class="text-xl font-bold text-slate-800">บันทึกและประวัติ</h1>
+        <div class="w-10"></div>
+    </header>
+
+    <main class="px-6 space-y-6">
+        <section class="bg-white p-6 rounded-[35px] shadow-sm border border-slate-100">
+            <div class="flex justify-between items-center mb-6 px-2">
+                <h2 id="current-month-year" class="font-bold text-slate-800 text-lg">มีนาคม 2569</h2>
+                <div class="flex gap-4">
+                    <button onclick="changeMonth(-1)" class="w-8 h-8 flex items-center justify-center bg-slate-50 rounded-full text-slate-600">❮</button>
+                    <button onclick="changeMonth(1)" class="w-8 h-8 flex items-center justify-center bg-slate-50 rounded-full text-slate-600">❯</button>
+                </div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center">
+                <div class="text-[10px] font-bold text-red-400">อา.</div><div class="text-[10px] font-bold text-slate-400">จ.</div><div class="text-[10px] font-bold text-slate-400">อ.</div><div class="text-[10px] font-bold text-slate-400">พ.</div><div class="text-[10px] font-bold text-slate-400">พฤ.</div><div class="text-[10px] font-bold text-slate-400">ศ.</div><div class="text-[10px] font-bold text-slate-400">ส.</div>
+            </div>
+        </section>
+
+        <section id="status-card" class="bg-blue-600 p-6 rounded-[30px] text-white shadow-xl transition-all">
+            <div class="flex justify-between items-start">
+                <div class="max-w-[70%]">
+                    <p id="display-date" class="opacity-80 text-xs">เลือกวันที่</p>
+                    <h2 id="display-mood" class="text-xl font-bold mt-1">วันนี้เป็นอย่างไรบ้าง?</h2>
+                    <div id="display-tags" class="flex flex-wrap gap-1 mt-2">
+                        </div>
+                </div>
+                <span id="display-emoji" class="text-5xl">📝</span>
+            </div>
+            <div id="display-note" class="mt-4 bg-white/10 p-4 rounded-2xl border border-white/20 min-h-[60px] text-sm leading-relaxed italic">
+                คลิกที่วันที่เพื่อดูรายละเอียด
+            </div>
+        </section>
+
+        <section class="bg-white p-6 rounded-[35px] border border-slate-100 space-y-6">
+            <div class="text-center">
+                <h3 class="font-bold text-slate-800 text-sm">อัปเดตความรู้สึก</h3>
+                <div class="grid grid-cols-3 gap-3 mt-4" id="mood-selector">
+                    <button onclick="selectMood('😊', 'มีความสุข')" class="mood-btn bg-slate-50 p-4 rounded-3xl border-2 border-transparent">
+                        <span class="text-3xl">😊</span>
+                    </button>
+                    <button onclick="selectMood('😌', 'ผ่อนคลาย')" class="mood-btn bg-slate-50 p-4 rounded-3xl border-2 border-transparent">
+                        <span class="text-3xl">😌</span>
+                    </button>
+                    <button onclick="selectMood('😔', 'เศร้า')" class="mood-btn bg-slate-50 p-4 rounded-3xl border-2 border-transparent">
+                        <span class="text-3xl">😔</span>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-slate-800 mb-3 text-sm">เกิดจากสาเหตุใด?</h3>
+                <div class="flex flex-wrap gap-2" id="tag-container">
+                    <button onclick="toggleTag(this, 'ครอบครัว')" class="tag-btn bg-slate-50 px-4 py-2 rounded-full border border-slate-100 text-xs transition-all"># ครอบครัว</button>
+                    <button onclick="toggleTag(this, 'ที่ทำงาน')" class="tag-btn bg-slate-50 px-4 py-2 rounded-full border border-slate-100 text-xs transition-all"># ที่ทำงาน</button>
+                    <button onclick="toggleTag(this, 'เพื่อน')" class="tag-btn bg-slate-50 px-4 py-2 rounded-full border border-slate-100 text-xs transition-all"># เพื่อน</button>
+                    <button onclick="toggleTag(this, 'การเรียน')" class="tag-btn bg-slate-50 px-4 py-2 rounded-full border border-slate-100 text-xs transition-all"># การเรียน</button>
+                    <button onclick="toggleTag(this, 'คนรัก')" class="tag-btn bg-slate-50 px-4 py-2 rounded-full border border-slate-100 text-xs transition-all"># คนรัก</button>
+                    <button onclick="toggleTag(this, 'อื่นๆ')" class="tag-btn bg-slate-50 px-4 py-2 rounded-full border border-slate-100 text-xs transition-all"># อื่นๆ</button>
+                </div>
+            </div>
+
+            <textarea id="noteInput" placeholder="เล่าเรื่องราววันนี้..." class="w-full h-24 p-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
+
+            <button onclick="saveData()" class="w-full py-4 bg-slate-800 text-white rounded-full font-bold shadow-lg active:scale-95 transition">
+                ยืนยันการบันทึก
+            </button>
+        </section>
+    </main>
+
+    <script>
+        let currentViewDate = new Date();
+        let selectedDay = new Date().getDate();
+        let tempMood = "";
+        let tempEmoji = "";
+        let selectedTags = [];
+
+        const monthNames = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+
+        function initApp() {
+            renderCalendar();
+            loadDayData(selectedDay);
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const monthYearLabel = document.getElementById('current-month-year');
+            const year = currentViewDate.getFullYear();
+            const month = currentViewDate.getMonth();
+            monthYearLabel.innerText = `${monthNames[month]} ${year + 543}`;
+
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+
+            const headers = Array.from(grid.querySelectorAll('.font-bold'));
+            grid.innerHTML = "";
+            headers.forEach(h => grid.appendChild(h));
+
+            for (let x = 0; x < firstDayIndex; x++) grid.innerHTML += `<div></div>`;
+
+            for (let i = 1; i <= lastDay; i++) {
+                const storageKey = `mood_${year}_${month}_${i}`;
+                const hasData = localStorage.getItem(storageKey) ? 'has-event' : '';
+                const active = (i === selectedDay) ? 'active' : '';
+                grid.innerHTML += `<div onclick="loadDayData(${i}, this)" class="calendar-day text-sm ${hasData} ${active}">${i}</div>`;
+            }
+        }
+
+        function changeMonth(delta) {
+            currentViewDate.setMonth(currentViewDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function toggleTag(btn, tag) {
+            btn.classList.toggle('selected');
+            if (btn.classList.contains('selected')) {
+                selectedTags.push(tag);
+            } else {
+                selectedTags = selectedTags.filter(t => t !== tag);
+            }
+        }
+
+        function selectMood(emoji, text) {
+            tempEmoji = emoji;
+            tempMood = text;
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function loadDayData(day, element) {
+            selectedDay = day;
+            const year = currentViewDate.getFullYear();
+            const month = currentViewDate.getMonth();
+
+            if (element) {
+                document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('active'));
+                element.classList.add('active');
+            }
+
+            const storageKey = `mood_${year}_${month}_${day}`;
+            const saved = localStorage.getItem(storageKey);
+            
+            const displayMood = document.getElementById('display-mood');
+            const displayEmoji = document.getElementById('display-emoji');
+            const displayNote = document.getElementById('display-note');
+            const displayTags = document.getElementById('display-tags');
+            const noteInput = document.getElementById('noteInput');
+
+            document.getElementById('display-date').innerText = `บันทึกวันที่ ${day} ${monthNames[month]}`;
+            displayTags.innerHTML = ""; // ล้างแท็กเก่า
+
+            if (saved) {
+                const data = JSON.parse(saved);
+                displayMood.innerText = data.mood;
+                displayEmoji.innerText = data.emoji;
+                displayNote.innerText = data.note;
+                noteInput.value = data.note;
+                
+                // แสดงแท็กที่บันทึกไว้ในการ์ด
+                if(data.tags && data.tags.length > 0) {
+                    data.tags.forEach(t => {
+                        displayTags.innerHTML += `<span class="bg-white/20 px-2 py-0.5 rounded-full text-[10px]"># ${t}</span>`;
+                    });
+                }
+                document.getElementById('status-card').className = "bg-blue-600 p-6 rounded-[30px] text-white shadow-xl transition-all";
+            } else {
+                displayMood.innerText = "ยังไม่มีบันทึก";
+                displayEmoji.innerText = "📝";
+                displayNote.innerText = "ยังไม่ได้เขียนบันทึก";
+                noteInput.value = "";
+                document.getElementById('status-card').className = "bg-slate-400 p-6 rounded-[30px] text-white shadow-xl transition-all";
+            }
+        }
+
+        function saveData() {
+            const note = document.getElementById('noteInput').value;
+            const year = currentViewDate.getFullYear();
+            const month = currentViewDate.getMonth();
+
+            if (!tempEmoji) { alert("กรุณาเลือกอารมณ์ก่อนบันทึก"); return; }
+
+            const storageKey = `mood_${year}_${month}_${selectedDay}`;
+            const data = { 
+                mood: tempMood, 
+                emoji: tempEmoji, 
+                note: note,
+                tags: selectedTags // บันทึกแท็กไปด้วย
+            };
+
+            localStorage.setItem(storageKey, JSON.stringify(data));
+            alert("บันทึกสำเร็จ!");
+            
+            // ล้างค่าสถานะหลังบันทึก
+            selectedTags = [];
+            document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('selected'));
+            
+            renderCalendar();
+            loadDayData(selectedDay);
+        }
+    </script>
+</body>
+</html>

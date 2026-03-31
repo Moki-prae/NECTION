@@ -137,7 +137,10 @@
     <script>
         function toggleModal(id) {
             document.getElementById(id).classList.toggle('hidden');
-        }
+        }function updatePrivacy(checked) {
+            localStorage.setItem('isDataShared', checked); // เก็บค่า true/false
+            alert('ตั้งค่าการแชร์ข้อมูลถูก ' + (checked ? 'เปิด' : 'ปิด') + ' แล้ว');}
+
 
         function askAI() {
             const q = document.getElementById('aiInput').value;
